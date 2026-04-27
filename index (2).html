@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Pro Sensi</title>
+    <style>
+        :root {
+            --ff-yellow: #ffcc00;
+            --ff-orange: #ff8a00;
+            --bg-dark: #0e1014;
+            --panel-bg: #1a1d24;
+            --vip-red: #ff3e3e;
+            --dpi-cyan: #00f2ff;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--panel-bg);
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h2 { text-align: center; color: var(--ff-yellow); text-transform: uppercase; margin-bottom: 5px; }
+        .sub-h { text-align: center; font-size: 10px; color: #777; margin-bottom: 20px; letter-spacing: 2px; }
+
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 11px; color: #aaa; margin-bottom: 5px; font-weight: bold; }
+        
+        select, input {
+            width: 100%; padding: 12px; background: #2a2e38; border: 1px solid #444;
+            color: white; border-radius: 5px; outline: none; box-sizing: border-box;
+        }
+
+        #customDeviceWrapper { display: none; margin-top: 10px; }
+
+        .btn-main {
+            width: 100%; padding: 15px; background: linear-gradient(to bottom, var(--ff-yellow), var(--ff-orange));
+            border: none; color: black; font-weight: 800; border-radius: 5px; cursor: pointer;
+            text-transform: uppercase; margin-top: 15px; font-size: 16px;
+        }
+
+        /* Results Area */
+        #resultArea {
+            margin-top: 25px;
+            display: none;
+            background: #121418;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #222;
+        }
+
+        .sensi-row { margin-bottom: 15px; }
+        .sensi-info { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 13px; font-weight: bold; }
+        .bar-bg { width: 100%; height: 6px; background: #333; border-radius: 10px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--ff-yellow); width: 0%; transition: width 1.2s ease-in-out; }
+
+        /* DPI Box */
+        .dpi-box {
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid var(--dpi-cyan);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .dpi-label { color: var(--dpi-cyan); font-size: 12px; font-weight: bold; text-transform: uppercase; }
+        .dpi-value { font-size: 24px; font-weight: 900; color: #fff; margin-top: 5px; }
+
+        .premium-box {
+            margin-top: 25px;
+            padding: 15px;
+            border: 1px dashed var(--vip-red);
+            background: rgba(255, 62, 62, 0.05);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: var(--vip-red);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .extra-info {
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 11px;
+            color: #666;
+            line-height: 1.6;
+            border-top: 1px solid #222;
+        }
+        .highlight { color: var(--ff-yellow); }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>FREE FIRE PRO SENSI</h2>
+    <div class="sub-h">VIP CONFIGURATION TOOL</div>
+
+    <div class="input-group">
+        <label>Device Brand</label>
+        <select id="brand" onchange="checkOther()">
+            <option value="iphone">iPhone (iOS)</option>
+            <option value="samsung">Samsung</option>
+            <option value="vivo">Vivo / Realme / Oppo</option>
+            <option value="xiaomi">Xiaomi / Poco / Redmi</option>
+            <option value="other">Other Android</option>
+        </select>
+        <div id="customDeviceWrapper">
+            <input type="text" id="customName" placeholder="Enter Model (e.g. Asus ROG 8)">
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>RAM (GB)</label>
+        <select id="ram">
+            <option value="4">2GB - 4GB</option>
+            <option value="8">6GB - 8GB</option>
+            <option value="12">12GB+</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Network Ping</label>
+        <select id="ping">
+            <option value="low">Low (30ms)</option>
+            <option value="med">Medium (30-60ms)</option>
+            <option value="high">High (90ms+)</option>
+        </select>
+    </div>
+
+    <button class="btn-main" onclick="generateSensi()">Generate Pro Settings</button>
+
+    <div id="resultArea">
+        <div class="sensi-row">
+            <div class="sensi-info"><span>General</span> <span id="val-g">0</span></div>
+            <div class="bar-bg"><div id="bar-g" class="bar-fill"></div></div>
+        </div>
+        <div class="sensi-row">
+            <div class="sensi-info"><span>Red Dot</span> <span id="val-r">0</span></div>
+            <div class="bar-bg"><div id="bar-r" class="bar-fill"></div></div>
+        </div>
+        <div class="sensi-row">
+            <div class="sensi-info"><span>2x Scope</span> <span id="val-x2">0</span></div>
+            <div class="bar-bg"><div id="bar-x2" class="bar-fill"></div></div>
+        </div>
+        <div class="sensi-row">
+            <div class="sensi-info"><span>4x Scope</span> <span id="val-x4">0</span></div>
+            <div class="bar-bg"><div id="bar-x4" class="bar-fill"></div></div>
+        </div>
+
+        <div class="dpi-box">
+            <div class="dpi-label">Recommended DPI</div>
+            <div id="dpi-val" class="dpi-value">Standard</div>
+        </div>
+    </div>
+
+    <div class="premium-box">
+        <h3 style="color:var(--vip-red); margin:0;">🔥 PAID PRO SENSI 🔥</h3>
+        <p style="font-size: 11px; color: #bbb;">Contact for Device-Specific VIP Config & DPI setup.</p>
+        <a href="mailto:businesssensii@gmail.com" class="contact-btn">Email: businesssensii@gmail.com</a>
+    </div>
+
+    <div class="extra-info">
+        <span>• <span class="highlight">Update:</span> v4.1 - 100% Antiban Settings.</span>
+        <span>• <span class="highlight">Contact:</span> businesssensii@gmail.com for Paid Config.</span>
+        <span>• <span class="highlight">Tip:</span> Keep Fire Button size at 42% for best results.</span>
+        <span style="text-align: center; margin-top: 10px; color: #444; display: block;">© 2026 Faizanyt21 | Free Fire Pro Sensi</span>
+    </div>
+</div>
+
+<script>
+    function checkOther() {
+        const brand = document.getElementById('brand').value;
+        document.getElementById('customDeviceWrapper').style.display = (brand === "other") ? 'block' : 'none';
+    }
+
+    function generateSensi() {
+        const brand = document.getElementById('brand').value;
+        const ram = document.getElementById('ram').value;
+        const ping = document.getElementById('ping').value;
+
+        let base = (brand === "iphone") ? 140 : 170;
+        if (ram === "4") base += 10;
+        if (ping === "high") base += 5;
+
+        let dpiSuggestion = "Standard";
+        if (brand !== "iphone") {
+            if (ram === "4") dpiSuggestion = "560 DPI";
+            else if (ram === "8") dpiSuggestion = "450 DPI";
+            else dpiSuggestion = "Standard / 390";
+        } else {
+            dpiSuggestion = "Standard (iOS)";
+        }
+
+        const rnd = () => Math.floor(Math.random() * 6);
+        const settings = {
+            g: Math.min(200, base + rnd()),
+            r: Math.min(200, base - 10 + rnd()),
+            x2: Math.min(200, base - 25 + rnd()),
+            x4: Math.min(200, base - 35 + rnd())
+        };
+
+        document.getElementById('resultArea').style.display = 'block';
+        document.getElementById('dpi-val').innerText = dpiSuggestion;
+
+        const keys = ['g', 'r', 'x2', 'x4'];
+        keys.forEach(key => {
+            const val = settings[key];
+            document.getElementById(`val-${key}`).innerText = val;
+            const percent = (val / 200) * 100;
+            document.getElementById(`bar-${key}`).style.width = '0%';
+            setTimeout(() => {
+                document.getElementById(`bar-${key}`).style.width = percent + '%';
+            }, 50);
+        });
+    }
+</script>
+
+</body>
+</html>
